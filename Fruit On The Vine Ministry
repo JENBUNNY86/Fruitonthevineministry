@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fruit on the Vine Ministry</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--purple:#6F2DBD;
+--light-purple:#B185DB;
+--green:#4CAF50;
+--light-green:#8BC34A;
+--cream:#FFFDF8;
+--text:#2A2A2A;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Montserrat',sans-serif;
+background:linear-gradient(
+135deg,
+#f8f2ff 0%,
+#fffef7 35%,
+#f4fff6 100%);
+color:var(--text);
+overflow-x:hidden;
+}
+
+.container{
+width:90%;
+max-width:1300px;
+margin:auto;
+}
+
+/* NAV */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+z-index:1000;
+background:rgba(255,255,255,.92);
+backdrop-filter:blur(10px);
+box-shadow:0 2px 20px rgba(0,0,0,.05);
+}
+
+.nav-wrapper{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 0;
+}
+
+.logo{
+font-size:1.8rem;
+font-weight:700;
+color:var(--purple);
+}
+
+.logo span{
+color:var(--green);
+}
+
+.nav-links{
+display:flex;
+gap:30px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:#333;
+font-weight:600;
+}
+
+.donate-btn{
+padding:12px 24px;
+border:none;
+border-radius:50px;
+background:linear-gradient(
+90deg,
+var(--purple),
+var(--green));
+color:white;
+font-weight:700;
+cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+padding-top:100px;
+
+background:
+linear-gradient(
+135deg,
+rgba(111,45,189,.15),
+rgba(76,175,80,.15)),
+url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1800&q=80');
+
+background-size:cover;
+background-position:center;
+}
+
+.hero-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:50px;
+align-items:center;
+}
+
+.hero h4{
+color:var(--green);
+letter-spacing:3px;
+margin-bottom:20px;
+}
+
+.hero h1{
+font-family:'Cormorant Garamond',serif;
+font-size:5rem;
+line-height:1;
+color:#3b205f;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:1.2rem;
+line-height:1.8;
+max-width:600px;
+margin-bottom:30px;
+}
+
+.hero-buttons{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.btn-primary{
+padding:16px 32px;
+border:none;
+border-radius:12px;
+font-weight:700;
+cursor:pointer;
+color:white;
+background:linear-gradient(
+90deg,
+var(--purple),
+var(--green));
+}
+
+.btn-outline{
+padding:16px 32px;
+background:white;
+border:2px solid var(--purple);
+border-radius:12px;
+font-weight:700;
+color:var(--purple);
+}
+
+.scripture{
+background:rgba(255,255,255,.85);
+padding:40px;
+border-radius:25px;
+backdrop-filter:blur(10px);
+box-shadow:0 20px 40px rgba(0,0,0,.08);
+font-size:1.3rem;
+line-height:1.8;
+}
+
+/* VIDEOS */
+
+.section{
+padding:90px 0;
+}
+
+.section-title{
+font-size:3rem;
+font-family:'Cormorant Garamond',serif;
+margin-bottom:20px;
+}
+
+.videos{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+margin-top:50px;
+}
+
+.video-card{
+background:white;
+border-radius:18px;
+overflow:hidden;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+transition:.3s;
+}
+
+.video-card:hover{
+transform:translateY(-10px);
+}
+
+.video-card iframe{
+width:100%;
+height:220px;
+border:none;
+}
+
+.video-content{
+padding:20px;
+}
+
+/* MINISTRY GRID */
+
+.features{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.feature{
+background:white;
+padding:40px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 8px 25px rgba(0,0,0,.05);
+}
+
+.feature h3{
+margin:15px 0;
+color:var(--purple);
+}
+
+/* NEWSLETTER */
+
+.newsletter{
+padding:100px 0;
+
+background:
+linear-gradient(
+90deg,
+var(--purple),
+var(--green));
+
+color:white;
+}
+
+.newsletter-content{
+text-align:center;
+}
+
+.newsletter h2{
+font-size:3rem;
+margin-bottom:20px;
+font-family:'Cormorant Garamond',serif;
+}
+
+.newsletter-form{
+margin-top:30px;
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:15px;
+}
+
+.newsletter-form input{
+padding:18px;
+width:350px;
+border:none;
+border-radius:12px;
+}
+
+.newsletter-form button{
+padding:18px 30px;
+border:none;
+background:white;
+color:var(--purple);
+font-weight:700;
+border-radius:12px;
+}
+
+/* FOOTER */
+
+footer{
+padding:50px 0;
+text-align:center;
+background:white;
+}
+
+footer p{
+color:#777;
+}
+
+@media(max-width:900px){
+
+.hero-grid{
+grid-template-columns:1fr;
+}
+
+.hero h1{
+font-size:3.5rem;
+}
+
+.nav-links{
+display:none;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="container nav-wrapper">
+
+<div class="logo">
+🍇 FRUIT ON THE VINE
+<span>MINISTRY</span>
+</div>
+
+<div class="nav-links">
+<a href="#">Home</a>
+<a href="#about">About</a>
+<a href="#videos">Videos</a>
+<a href="#prayer">Prayer</a>
+<a href="#events">Events</a>
+<a href="#contact">Contact</a>
+</div>
+
+<button class="donate-btn">
+Donate ❤️
+</button>
+
+</div>
+</nav>
+
+<section class="hero">
+
+<div class="container hero-grid">
+
+<div>
+
+<h4>BEARING FRUIT THAT LASTS</h4>
+
+<h1>
+Abide.<br>
+Grow.<br>
+Bear Fruit.
+</h1>
+
+<p>
+Fruit on the Vine Ministry exists to glorify God by teaching His Word,
+strengthening believers, and reaching the lost.
+</p>
+
+<div class="hero-buttons">
+
+<button class="btn-primary">
+Watch Latest Sermon
+</button>
+
+<button class="btn-outline">
+About Our Ministry
+</button>
+
+</div>
+
+</div>
+
+<div class="scripture">
+
+“I am the vine; you are the branches.
+If you abide in Me and I in you,
+you will bear much fruit.”
+
+<br><br>
+
+<strong>John 15:5</strong>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="videos" class="section">
+
+<div class="container">
+
+<h2 class="section-title">
+Watch & Be Encouraged
+</h2>
+
+<p>
+Messages to strengthen your faith and draw you closer to God.
+</p>
+
+<div class="videos">
+
+<div class="video-card">
+<iframe src="https://www.youtube.com/embed?listType=user_uploads&list=fruitonthevinemin"></iframe>
+<div class="video-content">
+<h3>Latest Message</h3>
+</div>
+</div>
+
+<div class="video-card">
+<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ"></iframe>
+<div class="video-content">
+<h3>Faith That Moves Mountains</h3>
+</div>
+</div>
+
+<div class="video-card">
+<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ"></iframe>
+<div class="video-content">
+<h3>The Goodness of God</h3>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<div class="container">
+
+<div class="features">
+
+<div class="feature">
+<h3>🙏 Prayer Requests</h3>
+<p>Submit your prayer requests and let us stand in faith with you.</p>
+</div>
+
+<div class="feature">
+<h3>💜 Give</h3>
+<p>Support the ministry and help spread the Gospel.</p>
+</div>
+
+<div class="feature">
+<h3>📅 Events</h3>
+<p>Join upcoming teachings, prayer gatherings, and outreach events.</p>
+</div>
+
+<div class="feature">
+<h3>📖 Devotionals</h3>
+<p>Weekly encouragement rooted in Scripture.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="newsletter">
+
+<div class="container newsletter-content">
+
+<h2>Stay Connected</h2>
+
+<p>
+Subscribe for ministry updates, encouragement, and new teachings.
+</p>
+
+<form class="newsletter-form">
+
+<input
+type="email"
+placeholder="Enter your email address"
+required>
+
+<button type="submit">
+Subscribe
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<footer>
+
+<div class="container">
+
+<h3>Fruit on the Vine Ministry</h3>
+
+<p>
+Bearing Fruit That Lasts • John 15:5
+</p>
+
+<p style="margin-top:20px;">
+© 2026 Fruit on the Vine Ministry
+</p>
+
+</div>
+
+</footer>
+
+<script>
+
+document.querySelector('.newsletter-form')
+.addEventListener('submit', function(e){
+
+e.preventDefault();
+
+alert(
+'Thank you for subscribing to Fruit on the Vine Ministry!'
+);
+
+});
+
+</script>
+
+</body>
+</html>
